@@ -60,6 +60,7 @@ CREATE TABLE borrowings (
                             returned_at TIMESTAMP,
                             fine_eur NUMERIC DEFAULT 0 CHECK (fine_eur >= 0),
                             CHECK (returned_at IS NULL OR returned_at >= borrowed_at)
+
 );
 
 
