@@ -90,15 +90,15 @@ public class Main {
         String insertBook = "INSERT INTO books(book_isbn, book_title, publisher_id) VALUES (?, ?, ?) RETURNING book_id";
         int bookId1, bookId2;
         try (PreparedStatement ps = connection.prepareStatement(insertBook)) {
-            ps.setString(1, "The Future of Computing");
-            ps.setString(2, "9790137081073");
+            ps.setString(1, "979013708");
+            ps.setString(2, "The Future of Computing");
             ps.setInt(3, publisherId1);
             ResultSet rs1 = ps.executeQuery();
             rs1.next();
             bookId1 = rs1.getInt(1);
 
-            ps.setString(1, "Algorithms Reimagined");
-            ps.setString(2, "9790137081094");
+            ps.setString(1, "9790137081");
+            ps.setString(2, "Algorithms Reimagined");
             ps.setInt(3, publisherId2);
             ResultSet rs2 = ps.executeQuery();
             rs2.next();
@@ -246,7 +246,6 @@ public class Main {
                JOIN copies c ON br.copy_id = c.copy_id
                JOIN books b ON c.book_id = b.book_id
                ORDER by br.borrow_id
-               LIMIT 10
            """;
 
         try (PreparedStatement ps = connection.prepareStatement(sql);
