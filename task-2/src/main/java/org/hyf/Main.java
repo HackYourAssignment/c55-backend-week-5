@@ -15,6 +15,107 @@ public class Main {
         return DriverManager.getConnection(url, user, pass);
     }
     public  static void insertData() {
+        try (Connection conn = getConnection()) {
+
+            PreparedStatement pub = conn.prepareStatement(
+                    "INSERT INTO publishers (name) VALUES (?) ON CONFLICT (name) DO NOTHING"
+            );
+            pub.setString(1, "O'Reilly");
+            pub.executeUpdate();
+            pub.setString(1, "Addison-Wesley");
+            pub.executeUpdate();
+            PreparedStatement auth = conn.prepareStatement(
+                    "INSERT INTO authors (name) VALUES (?) ON CONFLICT (name) DO NOTHING"
+            );
+            auth.setString(1, "Douglas Crockford");
+            auth.executeUpdate();
+            auth.setString(1, "Eric Freeman");
+            auth.executeUpdate();
+            PreparedStatement book = conn.prepareStatement(
+                    "INSERT INTO books (isbn, title, publisher_id) VALUES (?, ?, ?) ON CONFLICT (isbn) DO NOTHING"
+            );
+            book.setString(1, "9780596517748");
+            book.setString(2, "JavaScript: The Good Parts");
+            book.setInt(3, 1); // O'Reilly
+            book.executeUpdate();
+
+            book.setString(1, "9780596007126");
+            book.setString(2, "Head First Design Patterns");
+            book.setInt(3, 1); // O'Reilly
+            book.executeUpdate();
+
+            PreparedStatement mem = conn.prepareStatement(
+                    "INSERT INTO members (email, name, phone, address) VALUES (?, ?, ?, ?) ON CONFLICT (email) DO NOTHING"
+            );
+
+            mem.setString(1, "omar@example.com");
+            mem.setString(2, "Omar");
+            mem.setString(3, "+31689012345");
+            mem.setString(4, "Rijnkade 19, Utrecht");
+            mem.executeUpdate();
+
+            mem.setString(1, "tom@example.com");
+            mem.setString(2, "Tom");
+            mem.setString(3, "+31645678901");
+            mem.setString(4, "Biltstraat 88, Utrecht");
+            mem.executeUpdate();
+
+            PreparedStatement card = conn.prepareStatement(
+                    "INSERT INTO library_cards (card_number, issued_on, expires_on, member_id) VALUES (?, ?, ?, ?) ON CONFLICT (card_number) DO NOTHING"
+            );
+
+            card.setString(1, "C-1008");
+            card.setDate(2, java.sql.Date.valueOf("2024-01-30"));
+            card.setDate(3, java.sql.Date.valueOf("2027-01-30"));
+            card.setInt(4, 1);
+            card.executeUpdate();
+
+            card.setString(1, "C-1004");
+            card.setDate(2, java.sql.Date.valueOf("2023-11-20"));
+            card.setDate(3, java.sql.Date.valueOf("2026-11-20"));
+            card.setInt(4, 2);
+            card.executeUpdate();
+
+            PreparedStatement copy = conn.prepareStatement(
+                    "INSERT INTO copies (barcode, shelf_code, book_id) VALUES (?, ?, ?) ON CONFLICT (barcode) DO NOTHING"
+            );
+            copy.setString(1, "BC-0011");
+            copy.setString(2, "B-03");
+            copy.setInt(3, 1);
+            copy.executeUpdate();
+
+            copy.setString(1, "BC-0013");
+            copy.setString(2, "B-03");
+            copy.setInt(3, 1);
+            copy.executeUpdate();
+
+            PreparedStatement bor = conn.prepareStatement(
+                    "INSERT INTO borrowings (copy_id, member_id, borrowed_at, due_date, returned_at, fine_eur) " +
+                            "VALUES (?, ?, ?, ?, ?, ?)"
+            );
+
+            bor.setInt(1, 1);
+            bor.setInt(2, 1);
+            bor.setTimestamp(3, java.sql.Timestamp.valueOf("2025-12-02 08:08:00"));
+            bor.setTimestamp(4, java.sql.Timestamp.valueOf("2025-12-23 08:08:00"));
+            bor.setTimestamp(5, java.sql.Timestamp.valueOf("2025-12-13 08:08:00"));
+            bor.setBigDecimal(6, new java.math.BigDecimal("0.00"));
+            bor.executeUpdate();
+
+            bor.setInt(1, 2);
+            bor.setInt(2, 2);
+            bor.setTimestamp(3, java.sql.Timestamp.valueOf("2026-01-10 08:51:00"));
+            bor.setTimestamp(4, java.sql.Timestamp.valueOf("2026-01-31 08:51:00"));
+            bor.setTimestamp(5, java.sql.Timestamp.valueOf("2026-01-25 08:51:00"));
+            bor.setBigDecimal(6, new java.math.BigDecimal("0.00"));
+            bor.executeUpdate();
+
+            System.out.println("Inserted 2 rows per table.");
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+
+        }
 
     }
 
