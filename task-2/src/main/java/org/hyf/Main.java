@@ -120,6 +120,51 @@ public class Main {
     }
 
     public static void fetchData() {
+        String sql = """
+         SELECT 
+           b.title AS book_title,
+           p.name AS publisher_name,
+           c.barcode AS copy_barcode,
+           m.name AS member_name,
+           br.borrowed_at,
+           br.returned_at
+           FROM borrowings br
+           JOIN copies c ON br.copy_id = c.copy_id
+           JOIN books b ON c.book_id = b.book_id
+           JOIN publishers p ON b.publisher_id = p.publisher_id
+           JOIN members m ON br.member_id = m.member_id
+           ORDER BY br.borrowed_at
+           LIMIT 10
+            """;
+
+        try (Connection conn = getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            System.out.println("\n BORROWING RECORDS ");
+            System.out.println("---------------------------");
+
+            while (rs.next()) {
+                String title = rs.getString("book_title");
+                String publisher = rs.getString("publisher_name");
+                String barcode = rs.getString("copy_barcode");
+                String member = rs.getString("member_name");
+                String borrowedAt = rs.getString("borrowed_at");
+                String returnedAt = rs.getString("returned_at");
+
+                System.out.println(
+                        "Book: " + title +
+                                " | Publisher: " + publisher +
+                                " | Copy: " + barcode +
+                                " | Member: " + member +
+                                " | Borrowed: " + borrowedAt +
+                                " | Returned: " + returnedAt
+                );
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
 
     }
 
