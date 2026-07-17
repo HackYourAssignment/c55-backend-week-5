@@ -156,3 +156,10 @@ dist
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 
+# Java / Maven
+target/
+*.class
+
+# IntelliJ IDEA build output (non-Maven builds)
+out/
+

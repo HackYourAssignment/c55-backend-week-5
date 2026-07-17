@@ -1,10 +1,7 @@
 -- Write here your DDL statements to create the tables for the database.
 
 
-
-
--
-CREATE TABLE cards
+CREATE TABLE IF NOT EXISTS cards
 (
     card_id SERIAL PRIMARY KEY,
     card_number TEXT UNIQUE NOT NULL,
@@ -14,7 +11,7 @@ CREATE TABLE cards
 );
 
 
-CREATE TABLE members
+CREATE TABLE IF NOT EXISTS members
 (
     member_id      SERIAL PRIMARY KEY,
     card_id        INTEGER UNIQUE,
@@ -24,32 +21,32 @@ CREATE TABLE members
     member_address TEXT        NOT NULL,
     CONSTRAINT fk_card_id
         FOREIGN KEY (card_id)
-            REFERENCES cards (card_id) ON DELETE CASCADE
+            REFERENCES cards (card_id) ON DELETE SET NULL
 );
 
 
-CREATE TABLE publishers
+CREATE TABLE IF NOT EXISTS publishers
 (
     publisher_id SERIAL PRIMARY KEY,
     publisher_name TEXT UNIQUE NOT NULL
 );
 
 
-CREATE TABLE authors
+CREATE TABLE IF NOT EXISTS authors
 (
     author_id SERIAL PRIMARY KEY,
     author_name TEXT NOT NULL
 );
 
 
-CREATE TABLE tags
+CREATE TABLE IF NOT EXISTS tags
 (
     tag_id SERIAL PRIMARY KEY,
     tag_name VARCHAR(25) UNIQUE NOT NULL
 );
 
 
-CREATE TABLE books
+CREATE TABLE IF NOT EXISTS books
 (
     book_id SERIAL PRIMARY KEY,
     book_isbn VARCHAR(13) UNIQUE NOT NULL,
@@ -61,7 +58,7 @@ CREATE TABLE books
 );
 
 
-CREATE TABLE book_authors
+CREATE TABLE IF NOT EXISTS book_authors
 (
     book_id INTEGER NOT NULL,
     author_id INTEGER NOT NULL,
@@ -71,7 +68,7 @@ CREATE TABLE book_authors
 
 );
 
-CREATE TABLE book_tags
+CREATE TABLE IF NOT EXISTS book_tags
 (
     book_id INTEGER NOT NULL,
     tag_id INTEGER NOT NULL,
@@ -81,14 +78,14 @@ CREATE TABLE book_tags
 );
 
 
-CREATE TABLE shelves
+CREATE TABLE IF NOT EXISTS shelves
 (
     shelf_id SERIAL PRIMARY KEY,
     shelf_code TEXT UNIQUE NOT NULL
 );
 
 
-CREATE TABLE copies
+CREATE TABLE IF NOT EXISTS copies
 (
     copy_id SERIAL PRIMARY KEY,
     copy_barcode TEXT UNIQUE NOT NULL,
@@ -102,7 +99,7 @@ CREATE TABLE copies
             REFERENCES shelves(shelf_id)
 );
 
-CREATE TABLE borrows
+CREATE TABLE IF NOT EXISTS borrows
 (
     borrow_id SERIAL PRIMARY KEY,
     member_id INTEGER NOT NULL,
